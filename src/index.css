@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Palette inspired by meraia.it: warm paper (carta), slate ink, orange glow,
+   terracotta (sanguigna), crimson (rosso) and a deep night (notte). */
+:root {
+  --radius: 0.9rem;
+
+  --carta: #f4efe6;
+  --avorio: #fbf7f0;
+  --ink: #1b2327;
+  --glow: #ff8a1f;
+  --glow-soft: #ffb469;
+  --sanguigna: #a35641;
+  --rosso: #c8102e;
+  --notte: #020411;
+
+  --background: #f4efe6;
+  --foreground: #253036;
+  --card: #fffdf8;
+  --card-foreground: #253036;
+  --popover: #fffdf8;
+  --popover-foreground: #253036;
+  --primary: #1b2327;
+  --primary-foreground: #f8f3ea;
+  --secondary: #ebe2d3;
+  --secondary-foreground: #253036;
+  --muted: #ece4d6;
+  --muted-foreground: #5a6469;
+  --accent: #f6dcc0;
+  --accent-foreground: #4a2a12;
+  --destructive: #c8102e;
+  --border: #e0d5c2;
+  --input: #ddd1bd;
+  --ring: #ff8a1f;
+
+  --success: #2f7d4f;
+  --success-soft: #dcefe2;
+  --warning: #b45309;
+  --warning-soft: #fdebd2;
+  --info: #31597a;
+  --info-soft: #dde8f1;
+  --danger-soft: #f8dcdf;
+}
+
+.dark {
+  --background: #060915;
+  --foreground: #f1ebe0;
+  --card: #0d1222;
+  --card-foreground: #f1ebe0;
+  --popover: #0d1222;
+  --popover-foreground: #f1ebe0;
+  --primary: #ffb469;
+  --primary-foreground: #1b1206;
+  --secondary: #171d31;
+  --secondary-foreground: #f1ebe0;
+  --muted: #141a2c;
+  --muted-foreground: #a8a69f;
+  --accent: #2a1d12;
+  --accent-foreground: #ffcf9c;
+  --destructive: #ff5c6c;
+  --border: #222a42;
+  --input: #2a3350;
+  --ring: #ff8a1f;
+
+  --success: #6fd39a;
+  --success-soft: #12271c;
+  --warning: #ffb469;
+  --warning-soft: #2a1d10;
+  --info: #8ec1ea;
+  --info-soft: #122233;
+  --danger-soft: #2c1016;
+}
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-carta: var(--carta);
+  --color-avorio: var(--avorio);
+  --color-ink: var(--ink);
+  --color-glow: var(--glow);
+  --color-glow-soft: var(--glow-soft);
+  --color-sanguigna: var(--sanguigna);
+  --color-rosso: var(--rosso);
+  --color-notte: var(--notte);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-danger-soft: var(--danger-soft);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--glow) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Small caps-style eyebrow label, like meraia's numbered sections. */
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-sanguigna dark:text-glow-soft;
+  }
+  .urdu {
+    font-family: var(--font-urdu);
+    line-height: 1.9;
+  }
+  .glow-text {
+    background: linear-gradient(100deg, var(--glow) 0%, var(--glow-soft) 45%, var(--sanguigna) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .paper-grain {
+    background-image:
+      radial-gradient(circle at 20% 10%, color-mix(in oklab, var(--glow-soft) 18%, transparent) 0, transparent 40%),
+      radial-gradient(circle at 85% 80%, color-mix(in oklab, var(--sanguigna) 10%, transparent) 0, transparent 45%);
+  }
+  .starfield {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 32% 72%, #fff6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 28%, #ffe7c7aa 50%, transparent 51%),
+      radial-gradient(1px 1px at 76% 62%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 14%, #fff5 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 22% 44%, #ffd7a8aa 50%, transparent 51%),
+      radial-gradient(1px 1px at 46% 90%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 66% 48%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 94% 86%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 82%, #fff6 50%, transparent 51%);
+    background-size: 340px 340px;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
